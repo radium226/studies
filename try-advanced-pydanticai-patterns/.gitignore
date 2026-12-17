@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# The chat database (conversations and memories) and its WAL files
+memory.db*
+
+# Never: secrets are injected by `mise run chat`, not stored
+.env*
+
+# Machine-specific tasks (e.g. one that fetches the Anthropic key from a secret store)
+mise-tasks/*-local
