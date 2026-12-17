@@ -6,6 +6,7 @@ This repository contains multiple studies that have been made prior to real proj
 
 
 ## Content
+- [Try to make an LLM change a page on the browser side](./try-to-make-llm-change-page-on-browser-side/)
 - [Try PyNvVideoCodec and FFmpeg](./try-pynvvideocodec-and-ffmpeg/)
 - [WireGuard + mDNS](./wireguard-mdns/)
 - [VPN Passthrough](./vpn-passthrough/)

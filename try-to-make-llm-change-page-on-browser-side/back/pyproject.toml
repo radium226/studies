@@ -1,0 +1,60 @@
+[project]
+name = "radium226-page-agent"
+version = "0.1.0"
+description = "An agent (Pydantic AI, AG-UI) that changes the web page its user chats from"
+readme = "README.md"
+authors = [
+    { name = "radium226", email = "radium226@rouages.xyz" }
+]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "click>=8.5.1",
+    "pydantic-ai-slim[ag-ui,anthropic]>=2.82.0",
+    "starlette>=1.10.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+page-agent = "radium226.page_agent.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.11,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# `radium226` is a namespace package (no __init__.py): only `radium226.page_agent` ships here.
+module-name = "radium226.page_agent"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
+
+[tool.mypy]
+strict = true
+packages = ["radium226.page_agent"]
+mypy_path = "src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "jsonpatch>=1.32",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+    "types-jsonpatch>=0.1.0a2",
+]

@@ -1,0 +1,20 @@
+# Secrets: see .env.example
+.env
+.env.*
+!.env.example
+
+# Machine-specific mise config
+mise.local.toml
+
+# Back
+__pycache__/
+*.py[oc]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Front
+node_modules/
+dist/
+*.tsbuildinfo
