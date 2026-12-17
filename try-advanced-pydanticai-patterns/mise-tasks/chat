@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Run the chatbot (and its BoxLite box); needs ANTHROPIC_API_KEY in the environment"
+#
+#   mise run chat                    resume the last conversation
+#   mise run chat -- --new --name x  start a new one (see `mise run chat -- --help`)
+#
+# The key is never stored in this project. To fetch it from a secret store instead, add a task to the git-ignored
+# `mise.local.toml` that injects ANTHROPIC_API_KEY and then runs `uv run --project <root> chat "$@"`.
+set -euo pipefail
+
+project_root="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
+if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+  echo "ANTHROPIC_API_KEY isn't set (see mise-tasks/chat)." >&2
+  exit 2
+fi
+exec uv run --project "${project_root}" chat "$@"
