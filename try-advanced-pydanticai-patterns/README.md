@@ -25,7 +25,7 @@ exit. BoxLite needs read/write access to `/dev/kvm`, and only one process at a t
 (`~/.boxlite`, or `BOXLITE_HOME`): a second `chat` waits for the first one to exit.
 
 `mise run chat` needs `ANTHROPIC_API_KEY` in the environment; the key is never stored in this project. To fetch it
-from a secret store, write a git-ignored `mise-tasks/<name>-local` task that injects it, then runs
+from a secret store, add a task to the git-ignored `mise.local.toml` that injects it, then runs
 `uv run --project <root> chat "$@"`.
 
 The app opens a two-pane TUI (Textual):
