@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* 2.4s is the back's default `duration_ms`: the swirl effect sets the one the agent chose. */
+  --animate-swirl: swirl 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes swirl {
+    0% {
+      opacity: 0;
+      transform: scale(0.1) rotate(-540deg);
+    }
+    35% {
+      opacity: 1;
+      transform: scale(1.15) rotate(0deg);
+    }
+    50% {
+      transform: scale(1) rotate(20deg);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.05) rotate(-15deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.8) rotate(360deg);
+    }
+  }
+}
+
+/* No spinning for who asked the OS for less motion: the emoji fades in and out where it is. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-swirl {
+    animation-name: fade-in-out;
+  }
+}
+
+@keyframes fade-in-out {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* The theme effect sets `data-theme` on <html>: Tailwind's `dark:` follows it, not the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --accent: #6366f1;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen bg-slate-50 text-slate-900 transition-colors duration-500 dark:bg-slate-950 dark:text-slate-100;
+  /* The background effect sets `background` inline: a gradient then covers the whole viewport. */
+  background-attachment: fixed;
+}

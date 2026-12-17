@@ -1,0 +1,60 @@
+[env]
+# ANTHROPIC_API_KEY (and optionally PAGE_AGENT_MODEL) go in `.env`, which git ignores: see `.env.example`.
+_.file = ".env"
+PYDANTIC_AI_NO_BANNER = "1"
+
+[tasks.install]
+description = "Install the dependencies of the back and the front"
+run = ["uv sync --project back", "pnpm --dir front install"]
+
+[tasks.codegen]
+description = "Generate the zod schemas of the page state (front) from its Pydantic models (back)"
+dir = "back"
+run = "uv run page-agent codegen ../front/src/generated/page-state.ts"
+
+# --- Dev -------------------------------------------------------------------------------------------------------------
+
+[tasks."dev:back"]
+hide = true
+description = "Serve the agent on :8000, restarting when the code changes"
+dir = "back"
+run = "uv run page-agent serve --reload"
+
+[tasks."dev:front"]
+hide = true
+description = "Serve the page on :5173, proxying /api to the back"
+dir = "front"
+depends = ["codegen"]
+run = "pnpm dev"
+
+[tasks.dev]
+description = "Run the back and the front together (open http://localhost:5173)"
+depends = ["dev:back", "dev:front"]
+
+# --- Test ------------------------------------------------------------------------------------------------------------
+
+[tasks."test:back:ruff"]
+hide = true
+dir = "back"
+run = ["uv run ruff check src tests", "uv run ruff format --check src tests"]
+
+[tasks."test:back:mypy"]
+hide = true
+dir = "back"
+run = "uv run mypy src tests"
+
+[tasks."test:back:pytest"]
+hide = true
+description = "Includes a check that the generated zod schemas are up to date"
+dir = "back"
+run = "uv run pytest"
+
+[tasks."test:front"]
+hide = true
+description = "Biome (lint and format) and TypeScript"
+dir = "front"
+run = "pnpm check"
+
+[tasks.test]
+description = "Lint, type-check and test the back and the front"
+depends = ["test:back:ruff", "test:back:mypy", "test:back:pytest", "test:front"]
